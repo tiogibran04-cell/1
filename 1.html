@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Personal Elegan</title>
+    <style>
+        /* CSS untuk tampilan elegan */
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #121212;
+            --card-bg: #1E1E1E;
+            --text-light: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Georgia', serif; /* Font serif untuk kesan klasik/berkelas */
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            transition: all 0.5s ease;
+        }
+
+        .card h1 {
+            color: var(--gold);
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .card p.subtitle {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: var(--gold);
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Container untuk data JavaScript */
+        #hasil-container {
+            margin-top: 10px;
+            text-align: left;
+            min-height: 120px;
+        }
+
+        /* Class untuk animasi elemen yang di-generate via JS */
+        .info-row {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.1rem;
+            margin: 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .info-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-row strong {
+            color: var(--gold);
+            display: inline-block;
+            width: 90px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Identitas</h1>
+        <p class="subtitle">Personal Taste & Preferences</p>
+        
+        <button id="btnTampil">Tampilkan Profil</button>
+        
+        <div id="hasil-container">
+            </div>
+    </div>
+
+    <script>
+        // --- BAGIAN DEKLARASI VARIABEL ---
+        
+        var nama = "Tio Gibran"; // deklarasi dan inisialisasi, global scope
+        const makanan = "Nasi Goreng Spesial"; // deklarasi dan inisialisasi, block scope (bertindak di level script)
+        const minuman = "Kopi Sanger"; // deklarasi dan inisialisasi, block scope (bertindak di level script)
+
+        // --- BAGIAN FUNGSI JAVASCRIPT UTAMA ---
+        
+        function tampilkanDataElegan() { // deklarasi fungsi, global scope
+            
+            const kontainer = document.getElementById("hasil-container"); // deklarasi dan inisialisasi, block scope
+            const tombol = document.getElementById("btnTampil"); // deklarasi dan inisialisasi, block scope
+            
+            // Menyembunyikan tombol setelah diklik dengan efek transisi
+            tombol.style.opacity = "0"; // inisialisasi (perubahan nilai), block scope
+            tombol.style.pointerEvents = "none"; // inisialisasi (perubahan nilai), block scope
+            
+            setTimeout(() => { tombol.style.display = "none"; }, 400); // fungsi anonim, block scope
+            
+            // Array yang berisi objek data untuk di-looping
+            const daftarInfo = [ // deklarasi dan inisialisasi, block scope
+                { label: "Nama", nilai: nama },
+                { label: "Makanan", nilai: makanan },
+                { label: "Minuman", nilai: minuman }
+            ];
+
+            let waktuTunda = 200; // deklarasi dan inisialisasi, block scope
+
+            // Memperdalam fungsi: Looping untuk membuat elemen HTML secara dinamis
+            daftarInfo.forEach(function(item) { // deklarasi fungsi callback, block scope
+                
+                const divBaris = document.createElement("div"); // deklarasi dan inisialisasi, block scope
+                divBaris.className = "info-row"; // inisialisasi properti, block scope
+                
+                // Menyusun struktur HTML ke dalam elemen div yang baru dibuat
+                divBaris.innerHTML = `<strong>${item.label}</strong> : ${item.nilai}`; // inisialisasi properti, block scope
+                
+                kontainer.appendChild(divBaris); // eksekusi metode, block scope
+                
+                // Menggunakan setTimeout untuk menciptakan efek animasi cascading (berurutan)
+                setTimeout(function() { // deklarasi fungsi callback, block scope
+                    divBaris.classList.add("visible"); // inisialisasi class, block scope
+                }, waktuTunda);
+
+                waktuTunda += 300; // inisialisasi ulang (penambahan nilai), block scope
+            });
+        }
+
+        // --- BAGIAN EVENT LISTENER ---
+        
+        const tombolTampil = document.getElementById("btnTampil"); // deklarasi dan inisialisasi, block scope
+        // Mengaitkan event klik pada tombol untuk menjalankan fungsi
+        tombolTampil.addEventListener("click", tampilkanDataElegan); // eksekusi metode, global scope
+
+    </script>
+</body>
+</html>
